@@ -1,0 +1,10 @@
+node_modules
+public
+.git
+.gitignore
+.env*
+npm-debug.log*
+README.md
+.vscode
+.idea
+.DS_Store
