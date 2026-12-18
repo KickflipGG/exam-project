@@ -8,10 +8,6 @@
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "express": "^5.1.0",
     "firebase": "^13.5.0"

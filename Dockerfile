@@ -1,30 +1,21 @@
-FROM node:24-alpine AS build
+FROM node:22-slim AS builder
 WORKDIR /app
 
 COPY package*.json ./
 RUN npm ci
 
 COPY . .
-
-ARG VITE_FIREBASE_API_KEY
-ARG VITE_FIREBASE_AUTH_DOMAIN
-ARG VITE_FIREBASE_PROJECT_ID
-ARG VITE_FIREBASE_STORAGE_BUCKET
-ARG VITE_FIREBASE_MESSAGING_SENDER_ID
-ARG VITE_FIREBASE_APP_ID
 RUN npm run build
 
-FROM node:24-alpine
+FROM node:22-slim AS runner
 WORKDIR /app
-
 ENV NODE_ENV=production
-ENV PORT=3000
 
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-COPY server.js ./
-COPY --from=build /app/public ./public
+COPY --from=builder /app/public ./public
+COPY server.js ./server.js
 
 EXPOSE 3000
 CMD ["node", "server.js"]
